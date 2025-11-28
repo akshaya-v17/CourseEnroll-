@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CourseEnroll+ — Online Course Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1320;
+      --muted:#9aa6bd;
+      --accent:#7c3aed;
+      --accent-2:#06b6d4;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent),
+                  radial-gradient(800px 400px at 90% 90%, rgba(6,182,212,0.06), transparent),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:1100px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:20px;
+      padding:28px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      display:grid;
+      grid-template-columns: 420px 1fr;
+      gap:28px;
+      align-items:start;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    header.appHeader{
+      grid-column:1/-1;
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom:6px;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:white;box-shadow:0 6px 18px rgba(124,58,237,0.18);
+    }
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    /* Left column - form */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:18px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    form .section{
+      margin-bottom:16px;
+    }
+    label.field{
+      display:block;font-size:13px;color:var(--muted);margin-bottom:8px
+    }
+    input[type=text], input[type=email], input[type=number], select{
+      width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:inherit;font-size:14px
+    }
+
+    .courses{
+      display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    }
+    .courseItem{
+      background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);display:flex;gap:10px;align-items:center;justify-content:space-between;
+    }
+    .courseInfo{display:flex;gap:10px;align-items:center}
+    .courseTitle{font-weight:600;font-size:14px}
+    .credit{font-size:13px;color:var(--muted)}
+
+    .schedule{display:flex;gap:10px;flex-wrap:wrap}
+    .radio{
+      background:var(--glass);padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);font-size:14px;cursor:pointer;display:flex;gap:8px;align-items:center
+    }
+    .radio input{accent-color:var(--accent)}
+
+    .summary{
+      margin-top:12px;padding:12px;border-radius:12px;background:linear-gradient(90deg, rgba(124,58,237,0.06), rgba(6,182,212,0.03));border:1px solid rgba(255,255,255,0.02);
+      display:flex;justify-content:space-between;align-items:center;gap:12px
+    }
+    .totalCredits{font-size:16px;font-weight:700}
+    .cta{display:flex;gap:10px}
+    button.btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;box-shadow:0 8px 20px rgba(124,58,237,0.18)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Right column - preview */
+    .panel{
+      padding:18px;border-radius:var(--radius);display:flex;flex-direction:column;gap:12px;height:100%;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.03)
+    }
+    .panel h2{margin:0}
+    .previewList{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+    .previewItem{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02)}
+    .muted{color:var(--muted);font-size:13px}
+
+    footer.small{grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;margin-top:6px}
+
+    /* Modal */
+    .modalBack{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.6));z-index:60}
+    .modal{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;min-width:320px;max-width:520px;border:1px solid rgba(255,255,255,0.03)}
+    .modalHeader{display:flex;align-items:center;gap:12px}
+    .check{width:44px;height:44px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800}
+
+    @media (max-width:980px){
+      .wrap{grid-template-columns:1fr; padding:18px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <header class="appHeader">
+      <div class="logo">CE+</div>
+      <div>
+        <h1>CourseEnroll+ &nbsp; <span style="font-weight:400; color:var(--muted); font-size:13px">Online Course Registration</span></h1>
+        <p class="lead">Select courses, pick your schedule, and submit — we'll calculate credits for you.</p>
+      </div>
+    </header>
+
+    <!-- Left: Form -->
+    <div class="card">
+      <form id="enrollForm" novalidate>
+        <div class="section">
+          <label class="field" for="name">Student Name</label>
+          <input id="name" name="name" type="text" placeholder="Your full name" required />
+        </div>
+        <div class="section" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field" for="reg">Register Number</label>
+            <input id="reg" name="reg" type="text" placeholder="e.g. 21BCS045" required />
+          </div>
+          <div>
+            <label class="field" for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <div class="section">
+          <label class="field">Select Courses</label>
+          <div class="courses" id="coursesList">
+            <label class="courseItem"><div class="courseInfo"><input type="checkbox" name="course" value="Web Development" data-credits="3"><div><div class="courseTitle">Web Development</div><div class="credit">3 credits</div></div></div><div class="muted">HTML/CSS/JS</div></label>
+            <label class="courseItem"><div class="courseInfo"><input type="checkbox" name="course" value="Database Management" data-credits="4"><div><div class="courseTitle">Database Management</div><div class="credit">4 credits</div></div></div><div class="muted">SQL & Design</div></label>
+            <label class="courseItem"><div class="courseInfo"><input type="checkbox" name="course" value="Python Programming" data-credits="3"><div><div class="courseTitle">Python Programming</div><div class="credit">3 credits</div></div></div><div class="muted">Scripting & Automation</div></label>
+            <label class="courseItem"><div class="courseInfo"><input type="checkbox" name="course" value="Data Structures" data-credits="4"><div><div class="courseTitle">Data Structures</div><div class="credit">4 credits</div></div></div><div class="muted">Algorithms Ready</div></label>
+            <label class="courseItem"><div class="courseInfo"><input type="checkbox" name="course" value="Machine Learning" data-credits="3"><div><div class="courseTitle">Machine Learning</div><div class="credit">3 credits</div></div></div><div class="muted">Intro to ML</div></label>
+            <label class="courseItem"><div class="courseInfo"><input type="checkbox" name="course" value="Operating Systems" data-credits="3"><div><div class="courseTitle">Operating Systems</div><div class="credit">3 credits</div></div></div><div class="muted">Concepts & Kernels</div></label>
+          </div>
+        </div>
+
+        <div class="section">
+          <label class="field">Choose Schedule</label>
+          <div class="schedule">
+            <label class="radio"><input type="radio" name="schedule" value="Morning" required> Morning Batch (8:00 - 10:00)</label>
+            <label class="radio"><input type="radio" name="schedule" value="Afternoon"> Afternoon Batch (13:00 - 15:00)</label>
+            <label class="radio"><input type="radio" name="schedule" value="Weekend"> Weekend Batch (Sat & Sun)</label>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div>
+            <div class="muted">Selected Credits</div>
+            <div class="totalCredits" id="totalCredits">0</div>
+          </div>
+          <div class="cta">
+            <button type="button" class="btn ghost" id="resetBtn">Reset</button>
+            <button type="submit" class="btn primary">Submit Registration</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right: Preview -->
+    <aside class="panel">
+      <h2>Enrollment Preview</h2>
+      <div class="muted">Realtime summary of selections</div>
+      <div class="previewList" id="previewList">
+        <div class="previewItem"><div class="muted">No courses selected</div><div class="muted">0 cr</div></div>
+      </div>
+
+      <div style="margin-top:auto;">
+        <h3 style="margin:0">Guidelines</h3>
+        <ul class="muted" style="margin-top:8px;line-height:1.6">
+          <li>Select at least one course.</li>
+          <li>Total credits appear automatically.</li>
+          <li>Confirm your schedule before submitting.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <footer class="small">Designed with ❤️ — CourseEnroll+ · Example project for submission</footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modalBack" id="modalBack" role="dialog" aria-modal="true">
+    <div class="modal" role="document">
+      <div class="modalHeader">
+        <div class="check">✔</div>
+        <div>
+          <div style="font-weight:700">Registration Successful</div>
+          <div class="muted">Your enrollment details</div>
+        </div>
+      </div>
+      <div id="modalBody" style="margin-top:12px"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px;gap:8px">
+        <button class="btn ghost" id="closeModal">Close</button>
+        <button class="btn primary" id="downloadReceipt">Download Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Utilities
+    const q = s => document.querySelector(s);
+    const qa = s => Array.from(document.querySelectorAll(s));
+
+    const courseCheckboxes = qa('input[type="checkbox"][name="course"]');
+    const totalCreditsEl = q('#totalCredits');
+    const previewList = q('#previewList');
+    const enrollForm = q('#enrollForm');
+    const modalBack = q('#modalBack');
+    const modalBody = q('#modalBody');
+    const closeModal = q('#closeModal');
+    const downloadReceipt = q('#downloadReceipt');
+    const resetBtn = q('#resetBtn');
+
+    function calculateCredits(){
+      let total = 0;
+      const selected = [];
+      courseCheckboxes.forEach(cb=>{
+        if(cb.checked){
+          const credits = Number(cb.dataset.credits || 0);
+          total += credits;
+          selected.push({title:cb.value,credits});
+        }
+      });
+      // update UI
+      totalCreditsEl.textContent = total;
+      renderPreview(selected, total);
+      return {total, selected};
+    }
+
+    function renderPreview(selected, total){
+      previewList.innerHTML = '';
+      if(selected.length === 0){
+        const empty = document.createElement('div');
+        empty.className = 'previewItem';
+        empty.innerHTML = '<div class="muted">No courses selected</div><div class="muted">0 cr</div>';
+        previewList.appendChild(empty);
+        return;
+      }
+      selected.forEach(s=>{
+        const item = document.createElement('div');
+        item.className = 'previewItem';
+        item.innerHTML = `<div>${s.title}</div><div class="muted">${s.credits} cr</div>`;
+        previewList.appendChild(item);
+      });
+      const totalItem = document.createElement('div');
+      totalItem.className = 'previewItem';
+      totalItem.style.marginTop = '8px';
+      totalItem.innerHTML = `<div style="font-weight:700">Total</div><div style="font-weight:700">${total} cr</div>`;
+      previewList.appendChild(totalItem);
+    }
+
+    // attach change listeners
+    courseCheckboxes.forEach(cb=>cb.addEventListener('change',calculateCredits));
+
+    // form validation & submission
+    enrollForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      // basic validation
+      const name = q('#name').value.trim();
+      const reg = q('#reg').value.trim();
+      const email = q('#email').value.trim();
+      const schedule = enrollForm.querySelector('input[name="schedule"]:checked');
+      const {total, selected} = calculateCredits();
+
+      const errors = [];
+      if(!name) errors.push('Enter student name.');
+      if(!reg) errors.push('Enter register number.');
+      if(!email) errors.push('Enter a valid email.');
+      if(!schedule) errors.push('Choose a schedule.');
+      if(selected.length === 0) errors.push('Select at least one course.');
+
+      if(errors.length){
+        alert('Please fix the following:\n\n' + errors.join('\n'));
+        return;
+      }
+
+      // show confirmation modal with details
+      const selectionsHtml = selected.map(s=>`<li>${s.title} — ${s.credits} cr</li>`).join('');
+      modalBody.innerHTML = `
+        <div style="font-size:13px;" class="muted">Name: <strong>${escapeHtml(name)}</strong></div>
+        <div style="font-size:13px;" class="muted">Register No: <strong>${escapeHtml(reg)}</strong></div>
+        <div style="font-size:13px;" class="muted">Email: <strong>${escapeHtml(email)}</strong></div>
+        <div style="font-size:13px;" class="muted">Schedule: <strong>${escapeHtml(schedule.value)}</strong></div>
+        <hr style="margin:10px 0; border:none; border-top:1px solid rgba(255,255,255,0.03)" />
+        <div style="font-weight:700">Courses Enrolled</div>
+        <ul style="margin:6px 0 0 18px">${selectionsHtml}</ul>
+        <div style="margin-top:8px;font-weight:700">Total Credits: ${total}</div>
+      `;
+      modalBack.style.display = 'flex';
+
+      // Optionally clear form or keep as is — we'll keep as is for user's record
+    });
+
+    closeModal.addEventListener('click', ()=>{ modalBack.style.display='none' });
+    modalBack.addEventListener('click', (e)=>{ if(e.target === modalBack) modalBack.style.display='none' });
+
+    // Reset
+    resetBtn.addEventListener('click', ()=>{
+      enrollForm.reset();
+      calculateCredits();
+    });
+
+    // Download receipt as simple text file
+    downloadReceipt.addEventListener('click', ()=>{
+      const name = q('#name').value.trim();
+      const reg = q('#reg').value.trim();
+      const email = q('#email').value.trim();
+      const schedule = enrollForm.querySelector('input[name="schedule"]:checked');
+      const {total, selected} = calculateCredits();
+      const lines = [];
+      lines.push('CourseEnroll+ — Enrollment Receipt');
+      lines.push('---------------------------------');
+      lines.push('Name: ' + name);
+      lines.push('Register No: ' + reg);
+      lines.push('Email: ' + email);
+      lines.push('Schedule: ' + (schedule? schedule.value : ''));
+      lines.push('');
+      lines.push('Courses:');
+      selected.forEach(s => lines.push(' - ' + s.title + ' (' + s.credits + ' cr)'));
+      lines.push('');
+      lines.push('Total Credits: ' + total);
+      const blob = new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'CourseEnroll_receipt.txt';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // small helper to escape HTML
+    function escapeHtml(unsafe) {
+      return unsafe
+           .replace(/&/g, "&amp;")
+           .replace(/</g, "&lt;")
+           .replace(/>/g, "&gt;")
+           .replace(/\"/g, "&quot;")
+           .replace(/'/g, "&#039;");
+    }
+
+    // initial render
+    calculateCredits();
+  </script>
+</body>
+</html>
